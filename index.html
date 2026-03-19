@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iNFiNiPOWER · 新人培訓路線圖</title>
+  <style>
+    :root {
+      --teal:    #00b4c8;
+      --teal-d:  #007f92;
+      --teal-l:  #e0f7fa;
+      --green:   #34c97a;
+      --orange:  #f59e0b;
+      --red:     #ef4444;
+      --gray:    #64748b;
+      --bg:      #f0f9fb;
+      --white:   #ffffff;
+      --text:    #1e293b;
+      --border:  #cbd5e1;
+      --shadow:  rgba(0,180,200,0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, #007f92 0%, #00b4c8 60%, #34c97a 100%);
+      color: white;
+      padding: 36px 40px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    }
+    .logo-box {
+      background: white;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #00b4c8, #007f92);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 28px; height: 28px; }
+    .logo-text { font-weight: 800; font-size: 18px; color: #007f92; letter-spacing: 1px; }
+    .header-copy h1 { font-size: 28px; font-weight: 800; line-height: 1.2; }
+    .header-copy p  { font-size: 15px; opacity: 0.9; margin-top: 6px; }
+    .header-tag {
+      margin-left: auto;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 24px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar-wrap {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .progress-label { font-size: 13px; font-weight: 600; color: var(--gray); white-space: nowrap; }
+    .progress-track { flex: 1; background: #e2e8f0; border-radius: 8px; height: 10px; overflow: hidden; }
+    .progress-fill  { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); border-radius: 8px; transition: width 0.5s ease; width: 0%; }
+    .progress-count { font-size: 13px; font-weight: 700; color: var(--teal-d); white-space: nowrap; }
+    .reset-btn {
+      font-size: 12px; padding: 5px 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: white; color: var(--gray); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .reset-btn:hover { background: #f1f5f9; color: var(--text); }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+
+    /* ─── INTRO BANNER ─── */
+    .intro-banner {
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .intro-banner .icon { font-size: 28px; flex-shrink: 0; }
+    .intro-banner h2   { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--teal-d); }
+    .intro-banner p    { font-size: 14px; color: var(--gray); line-height: 1.8; }
+
+    /* ─── PHASE ─── */
+    .phase { margin-bottom: 40px; }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .phase-badge {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 17px; color: white;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .phase-title { font-size: 20px; font-weight: 800; }
+    .phase-subtitle { font-size: 13px; color: var(--gray); margin-top: 2px; }
+    .phase-toggle {
+      margin-left: auto;
+      font-size: 22px;
+      color: var(--gray);
+      transition: transform 0.3s;
+    }
+    .phase.collapsed .phase-toggle { transform: rotate(-90deg); }
+    .phase-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .phase.collapsed .phase-body { display: none; }
+
+    /* ─── CARD ─── */
+    .card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      box-shadow: 0 6px 24px var(--shadow);
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .card.done {
+      border-color: var(--green);
+      background: linear-gradient(135deg, #f0fff7, white);
+    }
+    .card.done::after {
+      content: '✓';
+      position: absolute;
+      top: 12px; right: 14px;
+      font-size: 20px;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .card-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .card-icon { font-size: 28px; flex-shrink: 0; line-height: 1; }
+    .card-num  {
+      font-size: 10px; font-weight: 700; color: white;
+      background: var(--gray);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .card h3   { font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--text); }
+    .card h3 span { display: block; font-size: 12px; color: var(--teal-d); font-weight: 600; margin-top: 2px; }
+    .card p    { font-size: 13px; color: var(--gray); line-height: 1.8; margin-bottom: 12px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag {
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--teal-l);
+      color: var(--teal-d);
+    }
+    .tag.orange { background: #fff8e1; color: #92400e; }
+    .tag.purple { background: #f5f3ff; color: #5b21b6; }
+    .tag.red    { background: #fff1f2; color: #9f1239; }
+    .card-footer { display: flex; align-items: center; gap: 10px; }
+    .check-btn {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--teal);
+      background: white;
+      color: var(--teal-d);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .check-btn:hover { background: var(--teal); color: white; }
+    .card.done .check-btn { background: var(--green); border-color: var(--green); color: white; }
+    .time-badge {
+      font-size: 11px; font-weight: 600;
+      color: var(--gray);
+      white-space: nowrap;
+    }
+
+    /* ─── PRIMER CARD ─── */
+    .primer-card {
+      background: linear-gradient(135deg, #007f92 0%, #00b4c8 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      grid-column: 1 / -1;
+    }
+    .primer-card:hover { border-color: transparent; box-shadow: 0 8px 30px rgba(0,180,200,0.3); }
+    .primer-inner { padding: 24px; }
+    .primer-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: white; }
+    .primer-card h3 span { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; display: block; }
+    .primer-card p  { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.8; margin-bottom: 16px; }
+    .concepts-grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .concept-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .concept-pill strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .concept-pill span   { font-size: 12px; color: rgba(255,255,255,0.85); line-height: 1.7; }
+    .primer-footer {
+      background: rgba(0,0,0,0.15);
+      padding: 12px 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ─── PHASE COLORS ─── */
+    .phase-1 .phase-badge { background: linear-gradient(135deg, #00b4c8, #007f92); }
+    .phase-1 .phase-title { color: #007f92; }
+    .phase-2 .phase-badge { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .phase-2 .phase-title { color: #5b21b6; }
+    .phase-3 .phase-badge { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .phase-3 .phase-title { color: #92400e; }
+    .phase-4 .phase-badge { background: linear-gradient(135deg, #34c97a, #15803d); }
+    .phase-4 .phase-title { color: #15803d; }
+    .phase-5 .phase-badge { background: linear-gradient(135deg, #f87171, #dc2626); }
+    .phase-5 .phase-title { color: #991b1b; }
+    .phase-6 .phase-badge { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .phase-6 .phase-title { color: #1d4ed8; }
+
+    /* ─── PHASE DIVIDER ─── */
+    .phase-sep {
+      border: none;
+      border-top: 1.5px dashed var(--border);
+      margin: 8px 0 24px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--gray);
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      header { flex-wrap: wrap; padding: 24px 20px 18px; }
+      .header-tag { margin-left: 0; }
+      .progress-bar-wrap { padding: 12px 20px; }
+      .container { padding: 20px 14px 40px; }
+      .concepts-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .pdf-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #00b4c8;
+      background: #e0f7fa;
+      color: #007f92;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pdf-btn:hover { background: #00b4c8; color: white; }
+    .pdf-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+    .pdf-links .pdf-btn { font-size: 11px; padding: 6px 10px; }
+
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="logo-box">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 6C12.3 6 6 12.3 6 20s6.3 14 14 14 14-6.3 14-14S27.7 6 20 6z" fill="white" opacity="0.2"/>
+        <path d="M14 20c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 14v-4M20 30v-4M26 20h4M10 20h4" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-text">iNFiNiPOWER</span>
+  </div>
+  <div class="header-copy">
+    <h1>新人培訓路線圖</h1>
+    <p>一步一步帶你了解英菲菱電源 — 不需要電機工程背景。</p>
+  </div>
+  <div class="header-tag">📋 自主學習 · 約 4 週</div>
+</header>
+
+<!-- ═══ STICKY PROGRESS ═══ -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">學習進度</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 0 已完成</span>
+  <button class="reset-btn" onclick="resetAll()">重置進度</button>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<div class="container">
+
+  <!-- Intro Banner -->
+  <div class="intro-banner">
+    <div class="icon">👋</div>
+    <div>
+      <h2>歡迎加入英菲菱電源！</h2>
+      <p>這份路線圖會帶你從第一天的基本設定，一路深入到完整的產品知識。請依照順序完成每個階段，勾選完成後進度會自動儲存。
+         <strong>不用擔心看不懂技術術語</strong> — 第三階段有一份「電學入門」，用生活化的比喻解釋你每天都會聽到的關鍵概念，讓你輕鬆進入第四階段的產品世界。</p>
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 1 ═══ -->
+  <div class="phase phase-1" id="phase-1">
+    <div class="phase-header" onclick="togglePhase('phase-1')">
+      <div class="phase-badge">1</div>
+      <div>
+        <div class="phase-title">準備好開始</div>
+        <div class="phase-subtitle">第 1 週 — 帳號開通、工具設定、第一天的必備事項</div>
+      </div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <hr class="phase-sep"/>
+    <div class="phase-body">
+
+      <div class="card" id="card-1-1">
+        <div class="card-top">
+          <div class="card-icon">🖥️</div>
+          <div>
+            <h3>ERP 系統基本操作<span>ECOUNT · 日常作業核心工具</span></h3>
+          </div>
+          <div class="card-num">文件 01</div>
+        </div>
+        <p>學習如何登入 ECOUNT、更新個人基本資料，以及使用請假與出勤系統（User Pay）。這是英菲菱日常營運的基礎，第一天就要會用。</p>
+        <div class="card-tags">
+          <span class="tag">ECOUNT ERP</span>
+          <span class="tag orange">Day 1 優先</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-1-1', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/01_erp.pdf" target="_blank" class="pdf-btn">📄 ERP 操作手冊</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-1-2">
+        <div class="card-top">
+          <div class="card-icon">📧</div>
+          <div>
+            <h3>帳號開通與設定<span>公司信箱 · ERP · 內部工具</span></h3>
+          </div>
+        </div>
+        <p>確認公司信箱（ERP 帳號為 @ 前的部分）、確認 ERP 登入代碼為 <strong>912710</strong>，並立即將預設密碼 <em>infini25175881</em> 更改為個人密碼，確保帳號安全。</p>
+        <div class="card-tags">
+          <span class="tag orange">Day 1 優先</span>
+          <span class="tag">資訊安全</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-1-2', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 30 分鐘</span>
+        </div>
+      </div>
+
+      <div class="card" id="card-1-3">
+        <div class="card-top">
+          <div class="card-icon">🤖</div>
+          <div>
+            <h3>AI 工具活用指南<span>業務效率 · 客戶溝通 · 資料整理</span></h3>
+          </div>
+          <div class="card-num">文件 10</div>
+        </div>
+        <p>英菲菱鼓勵員工善用 AI 工具提升工作效率。了解業務團隊常用的 AI 工具、以及如何將其應用在客戶研究、文件撰寫與溝通上，讓你一開始就跑得比別人快。</p>
+        <div class="card-tags">
+          <span class="tag purple">業務應用</span>
+          <span class="tag">AI 工具</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-1-3', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/10_ai_tools.pdf" target="_blank" class="pdf-btn">📄 AI 工具簡報</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 2 ═══ -->
+  <div class="phase phase-2" id="phase-2">
+    <div class="phase-header" onclick="togglePhase('phase-2')">
+      <div class="phase-badge">2</div>
+      <div>
+        <div class="phase-title">認識我們所在的產業</div>
+        <div class="phase-subtitle">第 1–2 週 — T&amp;M 市場全景、競爭對手、以及我們的客戶是誰</div>
+      </div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <hr class="phase-sep"/>
+    <div class="phase-body">
+
+      <div class="card" id="card-2-1">
+        <div class="card-top">
+          <div class="card-icon">🌐</div>
+          <div>
+            <h3>什麼是 T&amp;M 市場？<span>測試與量測產業概覽</span></h3>
+          </div>
+          <div class="card-num">文件 02</div>
+        </div>
+        <p><strong>T&amp;M（Test & Measurement，測試與量測）</strong> 是一個涵蓋所有用於測試、驗證電子設備與系統之儀器的全球產業，應用橫跨 5G、電動車、半導體、醫療設備、航太等領域。2024 年全球市場規模達 356 億美元，年成長率 5.7%。</p>
+        <div class="card-tags">
+          <span class="tag">市場概覽</span>
+          <span class="tag purple">產業策略</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-2-1', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/02_tm_market.pdf" target="_blank" class="pdf-btn">📄 T&M 市場簡報</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-2-2">
+        <div class="card-top">
+          <div class="card-icon">🏢</div>
+          <div>
+            <h3>主要競爭對手 &amp; 英菲菱的定位<span>我們跟誰競爭、怎麼贏</span></h3>
+          </div>
+          <div class="card-num">文件 02</div>
+        </div>
+        <p>主要 T&amp;M 廠商：<strong>Keysight</strong>（5G/無線）、<strong>Rohde &amp; Schwarz</strong>（RF/國防）、<strong>Tektronix</strong>（示波器）、<strong>NI</strong>（模組化測試）、<strong>Chroma</strong>、<strong>Delta</strong>。英菲菱的差異化優勢在於<em>能源回收式（再生型）</em>電源測試解決方案，專注於再生能源產業，比傳統競品更省電、更環保。</p>
+        <div class="card-tags">
+          <span class="tag">競爭對手</span>
+          <span class="tag purple">差異化定位</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-2-2', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 30 分鐘</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/02_tm_market.pdf" target="_blank" class="pdf-btn">📄 T&M 市場簡報</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-2-3">
+        <div class="card-top">
+          <div class="card-icon">📈</div>
+          <div>
+            <h3>驅動我們成長的市場趨勢<span>為什麼現在是好時機</span></h3>
+          </div>
+          <div class="card-num">文件 02</div>
+        </div>
+        <p>五大趨勢正在推動英菲菱產品的需求：<strong>5G/6G</strong> 通訊測試、<strong>電動車（EV）</strong> 與自動駕駛、<strong>半導體</strong>複雜度提升、<strong>AI 驅動自動化測試</strong>，以及 <strong>IoT 智慧裝置</strong>爆發。亞太區是成長最快的市場，也是英菲菱的主戰場。</p>
+        <div class="card-tags">
+          <span class="tag">電動車 EV</span>
+          <span class="tag">5G</span>
+          <span class="tag">再生能源</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-2-3', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 30 分鐘</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/02_tm_market.pdf" target="_blank" class="pdf-btn">📄 T&M 市場簡報</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-2-4">
+        <div class="card-top">
+          <div class="card-icon">🎯</div>
+          <div>
+            <h3>TAM · SAM · SOM 市場規模<span>怎麼向客戶說明我們的機會</span></h3>
+          </div>
+          <div class="card-num">文件 02</div>
+        </div>
+        <p><strong>TAM</strong>（Total Addressable Market）= 全球總市場。<strong>SAM</strong>（Serviceable Addressable Market）= 我們產品能服務的區塊。<strong>SOM</strong>（Serviceable Obtainable Market）= 我們實際能拿下的份額。了解這三個數字，讓你在跟客戶或合作夥伴談業務時更有說服力。</p>
+        <div class="card-tags">
+          <span class="tag purple">業務策略</span>
+          <span class="tag purple">市場規模</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-2-4', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 20 分鐘</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/02_tm_market.pdf" target="_blank" class="pdf-btn">📄 T&M 市場簡報</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 3 — ELECTRICAL PRIMER ═══ -->
+  <div class="phase phase-3" id="phase-3">
+    <div class="phase-header" onclick="togglePhase('phase-3')">
+      <div class="phase-badge">3</div>
+      <div>
+        <div class="phase-title">⚡ 電學入門：看懂產品的基礎知識</div>
+        <div class="phase-subtitle">進入產品前的必讀 — 用生活化比喻解釋，不需要工程背景</div>
+      </div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <hr class="phase-sep"/>
+    <div class="phase-body">
+
+      <!-- BIG PRIMER CARD -->
+      <div class="primer-card" id="card-3-primer">
+        <div class="primer-inner">
+          <h3>12 個關鍵電學概念 — 用白話文解釋<span>無需工程背景 · 進入第四階段前請先閱讀</span></h3>
+          <p>英菲菱的產品是用來「控制和量測電力」的設備。以下是你每天都會聽到的核心概念，每一個都用日常生活的比喻來說明。</p>
+
+          <div class="concepts-grid">
+            <div class="concept-pill">
+              <strong>⚡ 電壓（V，伏特）</strong>
+              <span>推動電流流動的「壓力」。就像水管裡的水壓，電壓越高，推力越強。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>🔄 電流（A，安培）</strong>
+              <span>電的「流量」，每秒流過多少電。就像水管中的水流量，安培數越大，流量越多。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>💡 功率（W，瓦特）</strong>
+              <span>電壓 × 電流 = 功率，代表每秒傳遞的能量大小。瓦特數越大，能力越強。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>🔁 交流（AC）vs 直流（DC）</strong>
+              <span><strong>AC（交流電）</strong>= 電流方向來回切換，如家裡的插座。<strong>DC（直流電）</strong>= 單向流動，如電池或電動車。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>🔌 電源供應器（Power Supply）</strong>
+              <span>提供電力給其他設備的裝置，就像充電器。英菲菱製造的是可程式化的高階電源供應器。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>📦 電子負載（Electronic Load）</strong>
+              <span>測試時「假裝消耗電力」的設備，用來模擬馬達、電池等實際裝置。英菲菱的負載是<em>再生型（Regenerative）</em>，可以把能量回收，不浪費。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>🔃 能源回收（再生型）</strong>
+              <span>英菲菱最核心的競爭優勢：我們的設備測試時會把多餘能量回饋電網，而不是轉成熱散掉，最多可節省 80% 電費。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>📐 四象限（4-Quadrant）操作</strong>
+              <span>RPS-5000 可以同時「供電」（Source）和「吸收電力」（Sink），在 AC 和 DC 模式都能做，讓它在各種測試情境都超靈活。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>🌊 波形與諧波</strong>
+              <span>波形是交流電隨時間變化的形狀。諧波是波形的「變形」或「雜訊」。我們的產品可以量測和模擬這些，在合規測試中很重要。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>📋 IEC 國際標準</strong>
+              <span>IEC 61000 等標準規定電子設備必須符合的電氣行為。產品要銷售到大多數國家都需要通過這些測試，我們的產品就是幫客戶做這些驗證。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>🚗 EV 充電（EVSE / OBC）</strong>
+              <span>EVSE = 充電樁（戶外充電站）。OBC（On-Board Charger）= 車載充電器（裝在車裡的）。RPS-5000 被廣泛用於測試這兩種設備。</span>
+            </div>
+            <div class="concept-pill">
+              <strong>☀️ 太陽能逆變器（PV Inverter）</strong>
+              <span>將太陽能板的直流電轉換成交流電並回饋電網的設備。我們的產品可模擬各種電網狀況，協助客戶測試逆變器的穩定性。</span>
+            </div>
+          </div>
+        </div>
+        <div class="primer-footer">
+          💡 建議將此區段加入書籤，進入第 4–6 階段遇到不懂的名詞時隨時回來查閱。
+        </div>
+      </div>
+
+      <div class="card" id="card-3-2">
+        <div class="card-top">
+          <div class="card-icon">🧪</div>
+          <div>
+            <h3>為什麼需要電源測試系統？<span>我們整個業務存在的理由</span></h3>
+          </div>
+          <div class="card-num">文件 03</div>
+        </div>
+        <p>每一個電子產品在出貨前都必須證明它在各種狀況下都能穩定運作。電源測試能：✅ 驗證輸出穩定性、效率與保護機制 ✅ 模擬突波、斷電、再生能流等情境 ✅ 支援遠端控制與腳本測試 ✅ 完整記錄測試資料與異常。這就是客戶願意付錢給英菲菱的原因。</p>
+        <div class="card-tags">
+          <span class="tag orange">核心概念</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-3-2', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 45 分鐘</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/03_power_testing.pdf" target="_blank" class="pdf-btn">📄 電源測試系統簡介</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-3-3">
+        <div class="card-top">
+          <div class="card-icon">🔧</div>
+          <div>
+            <h3>電源測試系統由哪些部分組成？<span>你會聽到的各種零件</span></h3>
+          </div>
+          <div class="card-num">文件 03</div>
+        </div>
+        <p>一套完整的電源測試系統包含：<strong>電源</strong>（RPS-5000 擔任 AC/DC 供應器）、<strong>負載裝置</strong>（RPS-5000 擔任電子負載）、<strong>量測儀器</strong>（功率計等）、<strong>控制與資料記錄系統</strong>、<strong>保護裝置</strong>（UPS、Relay）、<strong>冷卻系統</strong>，以及<strong>軟體</strong>（PowerVUE 等自動化工具）。</p>
+        <div class="card-tags">
+          <span class="tag orange">核心概念</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-3-3', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 30 分鐘</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/03_power_testing.pdf" target="_blank" class="pdf-btn">📄 電源測試系統簡介</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 4 ═══ -->
+  <div class="phase phase-4" id="phase-4">
+    <div class="phase-header" onclick="togglePhase('phase-4')">
+      <div class="phase-badge">4</div>
+      <div>
+        <div class="phase-title">認識我們的產品</div>
+        <div class="phase-subtitle">第 2–3 週 — RPS-5000、RPS-7000、PowerVUE 軟體與真實客戶應用</div>
+      </div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <hr class="phase-sep"/>
+    <div class="phase-body">
+
+      <div class="card" id="card-4-1">
+        <div class="card-top">
+          <div class="card-icon">🏭</div>
+          <div>
+            <h3>RPS-5000 — 旗艦產品<span>四象限 AC/DC 電源測試系統</span></h3>
+          </div>
+          <div class="card-num">文件 08 · 規格書</div>
+        </div>
+        <p>RPS-5000 是英菱菱最重要的產品。它可以同時作為<strong>電源供應器</strong>（提供 AC 或 DC 電力）、<strong>電子負載</strong>（吸收電力模擬真實設備），以及<strong>電網模擬器</strong>——全部整合在一台機器裡。輸出功率：30～225 kVA。最大亮點：<em>再生式設計</em>，可將測試能量回饋電網，大幅降低測試成本。</p>
+        <div class="card-tags">
+          <span class="tag">旗艦產品</span>
+          <span class="tag">AC 電源</span>
+          <span class="tag">DC 負載</span>
+          <span class="tag">能源回收</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-4-1', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 2 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/08_rps5000_technical.pdf" target="_blank" class="pdf-btn">📄 RPS-5000 技術培訓</a>
+          <a href="pdfs/rps5000_manual_tc.pdf" target="_blank" class="pdf-btn">📄 使用手冊</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-4-2">
+        <div class="card-top">
+          <div class="card-icon">📐</div>
+          <div>
+            <h3>RPS-5000 機型說明<span>G · S · L — 三種型號有什麼不同？</span></h3>
+          </div>
+          <div class="card-num">文件 05 · 規格書</div>
+        </div>
+        <p><strong>G 型</strong>（Grid Simulator）= 雙向再生式<em>電網模擬器</em>，測試太陽能逆變器、儲能系統。<strong>S 型</strong>（Source）= 高效能可程式化<em>電源供應器</em>（AC &amp; DC 電源）。<strong>L 型</strong>（Load）= 再生式 AC/DC <em>電子負載</em>（模擬各種設備消耗電力）。各型號可並聯擴充，最高達 225 kVA。</p>
+        <div class="card-tags">
+          <span class="tag">G 型</span>
+          <span class="tag">S 型</span>
+          <span class="tag">L 型</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-4-2', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1.5 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/datasheet_rps5000_gs_tc.pdf" target="_blank" class="pdf-btn">📄 RPS5000 G&S 規格書</a>
+          <a href="pdfs/datasheet_rps5000_l_tc.pdf" target="_blank" class="pdf-btn">📄 RPS5000 L 規格書</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-4-3">
+        <div class="card-top">
+          <div class="card-icon">🚗</div>
+          <div>
+            <h3>主要客戶應用場景<span>誰在買我們的產品、他們在測試什麼</span></h3>
+          </div>
+          <div class="card-num">文件 03 · 08</div>
+        </div>
+        <p>我們的客戶在測試：<strong>EV 充電樁（EVSE）</strong>、<strong>車載充電器（OBC/BOBC）</strong>、<strong>太陽能逆變器（PV Inverter）</strong>、<strong>儲能系統（ESS）</strong>、<strong>V2G / V2H 雙向充電</strong>、<strong>UPS 不斷電系統</strong>，以及<strong>工業、軍用、航太</strong>電源系統。能流暢地向客戶描述這些應用場景，是業務最重要的基本功之一。</p>
+        <div class="card-tags">
+          <span class="tag">電動車 EV</span>
+          <span class="tag">太陽能</span>
+          <span class="tag">儲能 ESS</span>
+          <span class="tag">UPS</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-4-3', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/03_power_testing.pdf" target="_blank" class="pdf-btn">📄 電源測試應用簡介</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-4-4">
+        <div class="card-top">
+          <div class="card-icon">🗄️</div>
+          <div>
+            <h3>RPS-7000 — 機架式產品線<span>更高功率密度 · 適合實驗室與測試機房</span></h3>
+          </div>
+          <div class="card-num">RPS-7000 資料夾</div>
+        </div>
+        <p>RPS-7000 是英菱菱的機架式電源解決方案，在更小的體積內提供更高的功率密度，適合實驗室、製造現場與資料中心式測試環境。閱讀 RPS-7000 規格書，了解它與 RPS-5000 各自適合的場景。</p>
+        <div class="card-tags">
+          <span class="tag">RPS-7000</span>
+          <span class="tag">機架式</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-4-4', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/datasheet_rps7000_en.pdf" target="_blank" class="pdf-btn">📄 RPS-7000 規格書</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-4-5">
+        <div class="card-top">
+          <div class="card-icon">💻</div>
+          <div>
+            <h3>PowerVUE 軟體基本功能<span>控制硬體的大腦</span></h3>
+          </div>
+          <div class="card-num">文件 06</div>
+        </div>
+        <p>PowerVUE 是英菲菱的軟體平台，用於控制 RPS 機台、視覺化波形、記錄測試資料，以及執行自動化測試流程。作為非工程師，理解它的角色，能幫助你向客戶完整說明我們的「硬體 + 軟體」整合解決方案。</p>
+        <div class="card-tags">
+          <span class="tag">PowerVUE</span>
+          <span class="tag">軟體</span>
+          <span class="tag">自動化</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-4-5', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/06_powervue_basic.pdf" target="_blank" class="pdf-btn">📄 PowerVUE 基本功能</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-4-6">
+        <div class="card-top">
+          <div class="card-icon">📊</div>
+          <div>
+            <h3>動手練習：看懂一份規格書<span>把技術規格轉化成客戶對話</span></h3>
+          </div>
+          <div class="card-num">文件 06 · Datasheet 資料夾</div>
+        </div>
+        <p>打開 Datasheet 資料夾中的 <strong>RPS5000 G&amp;S Datasheet_TC.pdf</strong>，練習閱讀關鍵規格：輸出功率、電壓範圍、頻率、應用清單。你不需要理解每一個數字——重要的是知道<em>如何找到客戶問題的對應答案</em>。</p>
+        <div class="card-tags">
+          <span class="tag orange">動手練習</span>
+          <span class="tag">規格書閱讀</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-4-6', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/datasheet_rps5000_gs_tc.pdf" target="_blank" class="pdf-btn">📄 RPS5000 規格書</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 5 ═══ -->
+  <div class="phase phase-5" id="phase-5">
+    <div class="phase-header" onclick="togglePhase('phase-5')">
+      <div class="phase-badge">5</div>
+      <div>
+        <div class="phase-title">深入進階知識</div>
+        <div class="phase-subtitle">第 3–4 週 — 進階產品知識、法規標準與系統整合</div>
+      </div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <hr class="phase-sep"/>
+    <div class="phase-body">
+
+      <div class="card" id="card-5-1">
+        <div class="card-top">
+          <div class="card-icon">🤖</div>
+          <div>
+            <h3>ATE vs ATS — 有什麼差別？<span>自動化測試設備 vs 自動化測試系統</span></h3>
+          </div>
+          <div class="card-num">文件 04</div>
+        </div>
+        <p><strong>ATE（Automatic Test Equipment）</strong>= 自動化測試「設備」——可量測和控制的硬體（我們的 RPS 就是 ATE）。<strong>ATS（Automatic Test System）</strong>= 自動化測試「系統」——包含軟體、通訊介面、報告系統與 MES 整合的完整解決方案。簡單記法：「ATE 負責測，ATS 負責控」。英菱菱同時銷售單台 ATE 與整合式 ATS 解決方案。</p>
+        <div class="card-tags">
+          <span class="tag red">進階</span>
+          <span class="tag">ATE</span>
+          <span class="tag">ATS</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-5-1', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1.5 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/04_ate_system.pdf" target="_blank" class="pdf-btn">📄 ATE 系統介紹</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-5-2">
+        <div class="card-top">
+          <div class="card-icon">📋</div>
+          <div>
+            <h3>IEC 61000 與法規認證<span>合規測試為什麼是大生意</span></h3>
+          </div>
+          <div class="card-num">文件 07 · 文件 12</div>
+        </div>
+        <p>IEC 61000 是電磁相容性的國際標準。客戶的產品要在全球銷售，就必須通過這些標準的測試。我們的 PowerVUE 軟體內建了專門的 IEC 61000 測試模式。對非工程師來說，理解「客戶為什麼需要這個」比理解技術細節更重要，這就足以支撐有意義的業務對話。</p>
+        <div class="card-tags">
+          <span class="tag red">進階</span>
+          <span class="tag">IEC 61000</span>
+          <span class="tag">合規認證</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-5-2', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1.5 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/07_powervue_iec.pdf" target="_blank" class="pdf-btn">📄 PowerVUE IEC61000</a>
+          <a href="pdfs/12_regulations.pdf" target="_blank" class="pdf-btn">📄 法規與軟體</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-5-3">
+        <div class="card-top">
+          <div class="card-icon">🔩</div>
+          <div>
+            <h3>RPS-5000 技術深度培訓<span>功能與操作邏輯深入解析</span></h3>
+          </div>
+          <div class="card-num">文件 08</div>
+        </div>
+        <p>這是 RPS-5000 的完整技術培訓。非工程師請專注於：產品的獨特賣點（USP）、不同操作模式的差異（定電壓、定電流、定功率），以及客戶最常執行的測試類型。不需要背每一個規格數字。</p>
+        <div class="card-tags">
+          <span class="tag red">進階</span>
+          <span class="tag">RPS-5000</span>
+          <span class="tag">技術培訓</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-5-3', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 2 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/08_rps5000_technical.pdf" target="_blank" class="pdf-btn">📄 RPS-5000 技術培訓</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-5-4">
+        <div class="card-top">
+          <div class="card-icon">🌊</div>
+          <div>
+            <h3>C-Flow 系統介紹<span>英菲菱系統整合解決方案</span></h3>
+          </div>
+          <div class="card-num">文件 09</div>
+        </div>
+        <p>C-Flow 是英菲菱的系統整合解決方案。了解 RPS 產品如何與軟體及系統層元件結合，為客戶提供端到端的測試自動化服務。這是理解我們「ATS 系統層業務」的好入門。</p>
+        <div class="card-tags">
+          <span class="tag red">進階</span>
+          <span class="tag">系統整合</span>
+          <span class="tag">C-Flow</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-5-4', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/09_cflow.pdf" target="_blank" class="pdf-btn">📄 C-Flow 簡介</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-5-5">
+        <div class="card-top">
+          <div class="card-icon">🖥️</div>
+          <div>
+            <h3>軟體部門概覽<span>誰在開發我們的軟體、他們做什麼</span></h3>
+          </div>
+          <div class="card-num">文件 11</div>
+        </div>
+        <p>了解英菲菱軟體團隊的運作方式、他們開發哪些產品，以及軟體如何提升硬體的整體價值。這對跨部門協作很有幫助，也能讓你在跟客戶溝通時更準確地說明軟體能做到什麼、做不到什麼。</p>
+        <div class="card-tags">
+          <span class="tag red">進階</span>
+          <span class="tag">軟體</span>
+          <span class="tag">內部</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-5-5', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/11_software_dept.pdf" target="_blank" class="pdf-btn">📄 Software Department</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-5-6">
+        <div class="card-top">
+          <div class="card-icon">⚖️</div>
+          <div>
+            <h3>RPS 電子負載功能培訓<span>負載端產品深度解析</span></h3>
+          </div>
+          <div class="card-num">文件 05</div>
+        </div>
+        <p>深入了解我們產品的「負載端」。涵蓋負載類型（DC 負載、AC 負載、再生式負載）、操作模式，以及負載模擬在實務中的運作方式。請專注理解哪些<em>客戶設備類型</em>被模擬（EV 充電器、OBC 等），而非技術參數本身。</p>
+        <div class="card-tags">
+          <span class="tag red">進階</span>
+          <span class="tag">電子負載</span>
+          <span class="tag">模擬測試</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-5-6', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1.5 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/05_rps_load.pdf" target="_blank" class="pdf-btn">📄 RPS Load 功能培訓</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 6 ═══ -->
+  <div class="phase phase-6" id="phase-6">
+    <div class="phase-header" onclick="togglePhase('phase-6')">
+      <div class="phase-badge">6</div>
+      <div>
+        <div class="phase-title">持續成長</div>
+        <div class="phase-subtitle">持續進行 — 考核、讀書會、專業認證與業務實戰</div>
+      </div>
+      <div class="phase-toggle">▾</div>
+    </div>
+    <hr class="phase-sep"/>
+    <div class="phase-body">
+
+      <div class="card" id="card-6-1">
+        <div class="card-top">
+          <div class="card-icon">📝</div>
+          <div>
+            <h3>考核：RPS-5000 規格書默寫<span>測試你的產品知識掌握程度</span></h3>
+          </div>
+          <div class="card-num">文件 07 · 考核資訊</div>
+        </div>
+        <p>完成第四階段後，進行 RPS-5000 G&amp;S 規格書的默寫考核。這是一個自我檢驗，確認你能在不看資料的情況下回答出關鍵產品資訊——為客戶對話建立真正的信心。</p>
+        <div class="card-tags">
+          <span class="tag">考核</span>
+          <span class="tag orange">必要項目</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-6-1', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 30 分鐘</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/assessment_dictation.pdf" target="_blank" class="pdf-btn">📄 默寫考核題目</a>
+        </div>
+      </div>
+
+      <div class="card" id="card-6-2">
+        <div class="card-top">
+          <div class="card-icon">📚</div>
+          <div>
+            <h3>種子學院讀書會<span>文化 · 熱情 · 尊重</span></h3>
+          </div>
+          <div class="card-num">文件 05 · 種子學院</div>
+        </div>
+        <p>英菱菱的內部學習文化計畫，核心價值包含「對工作的熱情」與「尊重」。積極參與讀書會課程、完成 WOOP 練習，並融入定期的閱讀計畫。這體現了英菱菱對員工個人成長的重視。</p>
+        <div class="card-tags">
+          <span class="tag purple">企業文化</span>
+          <span class="tag">個人成長</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-6-2', this)">標記完成</button>
+          <span class="time-badge">⏱ 持續進行</span>
+        </div>
+      </div>
+
+      <div class="card" id="card-6-3">
+        <div class="card-top">
+          <div class="card-icon">📊</div>
+          <div>
+            <h3>了解現有專案進度<span>我們目前正在接洽哪些客戶</span></h3>
+          </div>
+          <div class="card-num">Projects Tracking.xlsx</div>
+        </div>
+        <p>閱讀「Projects Tracking」追蹤表，了解英菲菱目前正在推進的業務案件與專案。這讓你把所學的所有知識對應到真實情境——我們真正的客戶是誰、他們在測試什麼。</p>
+        <div class="card-tags">
+          <span class="tag purple">業務</span>
+          <span class="tag">營運</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-6-3', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 1 小時</span>
+        </div>
+      </div>
+
+      <div class="card" id="card-6-4">
+        <div class="card-top">
+          <div class="card-icon">🏆</div>
+          <div>
+            <h3>ICP 內部認證培訓<span>取得內部產品認證資格</span></h3>
+          </div>
+          <div class="card-num">文件 04 · ICP Training 資料夾</div>
+        </div>
+        <p>ICP（Internal Certification Program，內部認證計畫）培訓教材備有中英文版本。完整學習這套系統化課程，取得內部產品認證——證明你已準備好以專業形象代表英菲菱的產品與解決方案。</p>
+        <div class="card-tags">
+          <span class="tag orange">內部認證</span>
+          <span class="tag">ICP</span>
+        </div>
+        <div class="card-footer">
+          <button class="check-btn" onclick="toggleCard('card-6-4', this)">標記完成</button>
+          <span class="time-badge">⏱ 約 4 小時</span>
+        </div>
+        <div class="pdf-links">
+          <a href="pdfs/icp_outline.pdf" target="_blank" class="pdf-btn">📄 ICP 大綱</a>
+          <a href="pdfs/icp101.pdf" target="_blank" class="pdf-btn">📄 ICP101</a>
+          <a href="pdfs/icp201.pdf" target="_blank" class="pdf-btn">📄 ICP201</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  iNFiNiPOWER 英菲菱電源 · 新人培訓路線圖 · Powering Trust, Driving Innovation
+</footer>
+
+<script>
+  const STATE_KEY = 'infinipower_roadmap_zh_v1';
+  let done = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+
+  function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(done)); }
+
+  function toggleCard(id, btn) {
+    done[id] = !done[id];
+    applyCard(id, btn);
+    saveState();
+    updateProgress();
+  }
+
+  function applyCard(id, btn) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    if (!btn) btn = card.querySelector('.check-btn');
+    if (done[id]) {
+      card.classList.add('done');
+      if (btn) btn.textContent = '✓ 已完成';
+    } else {
+      card.classList.remove('done');
+      if (btn) btn.textContent = '標記完成';
+    }
+  }
+
+  function updateProgress() {
+    const allCards = document.querySelectorAll('.card[id]');
+    const total = allCards.length;
+    const completed = Object.values(done).filter(Boolean).length;
+    const pct = total ? (completed / total * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = completed + ' / ' + total + ' 已完成';
+  }
+
+  function resetAll() {
+    if (!confirm('確定要重置所有學習進度嗎？')) return;
+    done = {};
+    saveState();
+    document.querySelectorAll('.card[id]').forEach(card => {
+      card.classList.remove('done');
+      const btn = card.querySelector('.check-btn');
+      if (btn) btn.textContent = '標記完成';
+    });
+    updateProgress();
+  }
+
+  function togglePhase(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    Object.keys(done).forEach(id => { if (done[id]) applyCard(id); });
+    updateProgress();
+  });
+</script>
+</body>
+</html>
