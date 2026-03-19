@@ -79,9 +79,10 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      flex-wrap: wrap;
     }
     .progress-label { font-size: 13px; font-weight: 600; color: var(--gray); white-space: nowrap; }
-    .progress-track { flex: 1; background: #e2e8f0; border-radius: 8px; height: 10px; overflow: hidden; }
+    .progress-track { flex: 1; min-width: 100px; background: #e2e8f0; border-radius: 8px; height: 10px; overflow: hidden; }
     .progress-fill  { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); border-radius: 8px; transition: width 0.5s ease; width: 0%; }
     .progress-count { font-size: 13px; font-weight: 700; color: var(--teal-d); white-space: nowrap; }
     .reset-btn {
@@ -91,6 +92,16 @@
       transition: all 0.2s;
     }
     .reset-btn:hover { background: #f1f5f9; color: var(--text); }
+
+    /* ─── LANG SWITCHER ─── */
+    .lang-switcher { display:flex; gap:0; margin-left:auto; }
+    .lang-btn { padding:4px 11px; border:1.5px solid var(--teal); background:white; color:var(--teal-d); font-size:11px; font-weight:700; cursor:pointer; transition:all 0.18s; white-space:nowrap; }
+    .lang-btn:first-child { border-radius:6px 0 0 6px; }
+    .lang-btn:last-child  { border-radius:0 6px 6px 0; border-left:none; }
+    .lang-btn.active { background:var(--teal); color:white; }
+    .lang-btn:not(.active):hover { background:var(--teal-l); }
+    body.lang-en [data-lang="zh"] { display:none !important; }
+    body.lang-zh [data-lang="en"] { display:none !important; }
 
     /* ─── LAYOUT ─── */
     .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
@@ -178,7 +189,7 @@
       flex-shrink: 0;
     }
     .card h3   { font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--text); }
-    .card h3 span { display: block; font-size: 12px; color: var(--teal-d); font-weight: 600; margin-top: 2px; }
+    .card h3 .sub { display: block; font-size: 12px; color: var(--teal-d); font-weight: 600; margin-top: 2px; }
     .card p    { font-size: 13px; color: var(--gray); line-height: 1.8; margin-bottom: 12px; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .tag {
@@ -212,36 +223,45 @@
       white-space: nowrap;
     }
 
-    /* ─── PRIMER CARD ─── */
-    .primer-card {
-      background: linear-gradient(135deg, #007f92 0%, #00b4c8 100%);
-      color: white;
-      border: none;
-      border-radius: 14px;
-      padding: 0;
-      overflow: hidden;
-      grid-column: 1 / -1;
-    }
-    .primer-card:hover { border-color: transparent; box-shadow: 0 8px 30px rgba(0,180,200,0.3); }
-    .primer-inner { padding: 24px; }
-    .primer-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: white; }
-    .primer-card h3 span { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; display: block; }
-    .primer-card p  { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.8; margin-bottom: 16px; }
-    .concepts-grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-    .concept-pill {
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .concept-pill strong { display: block; font-size: 13px; margin-bottom: 4px; }
-    .concept-pill span   { font-size: 12px; color: rgba(255,255,255,0.85); line-height: 1.7; }
-    .primer-footer {
-      background: rgba(0,0,0,0.15);
-      padding: 12px 24px;
-      font-size: 12px;
-      color: rgba(255,255,255,0.75);
-    }
+    /* ─── CONCEPT CARDS ─── */
+    .concept-card { background:white; border-radius:16px; border:1.5px solid var(--border); box-shadow:0 2px 12px rgba(0,180,200,0.08); overflow:hidden; margin-bottom:14px; grid-column:1/-1; }
+    details { display:block; }
+    details summary { list-style:none; }
+    details summary::-webkit-details-marker { display:none; }
+    .c-summary { padding:16px 20px; cursor:pointer; display:flex; align-items:center; gap:12px; user-select:none; transition:background 0.15s; }
+    .c-summary:hover { background:#f8feff; }
+    .c-icon { font-size:24px; flex-shrink:0; width:38px; text-align:center; }
+    .c-title { flex:1; }
+    .c-title strong { font-size:15px; font-weight:800; color:var(--teal-d); display:block; line-height:1.3; }
+    .c-title small { font-size:11px; color:#94a3b8; font-weight:500; }
+    .c-formula { font-family:'Courier New',monospace; font-size:14px; font-weight:700; color:var(--teal); background:var(--teal-l); padding:3px 10px; border-radius:7px; flex-shrink:0; }
+    .c-arrow { font-size:12px; color:#94a3b8; transition:transform 0.25s; flex-shrink:0; }
+    details[open] .c-arrow { transform:rotate(180deg); }
+    .c-body { border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; }
+    body.lang-en .c-body, body.lang-zh .c-body { grid-template-columns:1fr; }
+    .c-block { padding:20px 22px; }
+    .c-block:first-child { border-right:1px solid var(--border); }
+    body.lang-en .c-block:first-child, body.lang-zh .c-block:first-child { border-right:none; }
+    .c-block-hd { font-size:12px; font-weight:700; color:var(--teal-d); margin-bottom:12px; padding-bottom:7px; border-bottom:2px solid var(--teal-l); }
+    .c-block h4 { font-size:13px; font-weight:700; color:var(--text); margin:12px 0 6px; }
+    .c-block p { font-size:13px; line-height:1.85; color:#334155; margin-bottom:8px; }
+    .def-list { margin:8px 0 12px; }
+    .def-item { display:flex; align-items:flex-start; gap:9px; padding:6px 9px; border-radius:7px; margin-bottom:4px; background:#f8fafc; }
+    .def-badge { font-family:'Courier New',monospace; font-size:11px; font-weight:800; color:white; background:var(--teal); padding:2px 7px; border-radius:4px; flex-shrink:0; margin-top:1px; }
+    .def-cnt strong { font-size:13px; color:var(--text); display:block; }
+    .def-cnt span { font-size:12px; color:#64748b; line-height:1.6; }
+    .fbox { background:linear-gradient(135deg,var(--teal-d),var(--teal)); color:white; border-radius:9px; padding:13px 15px; margin:10px 0; text-align:center; }
+    .fbox .fm { font-family:'Courier New',monospace; font-size:18px; font-weight:800; letter-spacing:2px; }
+    .fbox .fl { font-size:11px; opacity:0.8; margin-top:3px; }
+    .fbox .fd { display:flex; gap:7px; margin-top:7px; justify-content:center; flex-wrap:wrap; }
+    .fbox .fc { font-family:'Courier New',monospace; font-size:11px; background:rgba(255,255,255,0.2); padding:2px 9px; border-radius:5px; }
+    .ex-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:7px; padding:10px 13px; margin-top:9px; }
+    .ex-box .ex-t { font-size:11px; font-weight:700; color:#166534; margin-bottom:5px; }
+    .ex-box p { font-size:12px; color:#166534; line-height:1.7; margin:0; }
+    .tbl { width:100%; border-collapse:collapse; font-size:12px; margin:10px 0; }
+    .tbl th { background:var(--teal-l); color:var(--teal-d); padding:6px 8px; text-align:left; font-weight:700; }
+    .tbl td { padding:6px 8px; border-bottom:1px solid var(--border); }
+    .tbl tr:last-child td { border-bottom:none; }
 
     /* ─── PHASE COLORS ─── */
     .phase-1 .phase-badge { background: linear-gradient(135deg, #00b4c8, #007f92); }
@@ -280,7 +300,6 @@
       .header-tag { margin-left: 0; }
       .progress-bar-wrap { padding: 12px 20px; }
       .container { padding: 20px 14px 40px; }
-      .concepts-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .pdf-btn {
@@ -319,18 +338,23 @@
     <span class="logo-text">iNFiNiPOWER</span>
   </div>
   <div class="header-copy">
-    <h1>新人培訓路線圖</h1>
-    <p>一步一步帶你了解英菲菱電源 — 不需要電機工程背景。</p>
+    <h1><span data-lang="zh">新人培訓路線圖</span><span data-lang="en">Newcomer Onboarding Roadmap</span></h1>
+    <p><span data-lang="zh">一步一步帶你了解英菲菱電源 — 不需要電機工程背景。</span><span data-lang="en">Step-by-step guide to InfiniPower's power test solutions — no engineering background required.</span></p>
   </div>
-  <div class="header-tag">📋 自主學習 · 約 4 週</div>
+  <div class="header-tag"><span data-lang="zh">📋 自主學習 · 約 4 週</span><span data-lang="en">📋 Self-paced · ~4 Weeks</span></div>
 </header>
 
 <!-- ═══ STICKY PROGRESS ═══ -->
 <div class="progress-bar-wrap">
-  <span class="progress-label">學習進度</span>
+  <span class="progress-label"><span data-lang="zh">學習進度</span><span data-lang="en">Progress</span></span>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <span class="progress-count" id="progressCount">0 / 0 已完成</span>
-  <button class="reset-btn" onclick="resetAll()">重置進度</button>
+  <span class="progress-count" id="progressCount">0 / 0</span>
+  <button class="reset-btn" onclick="resetAll()"><span data-lang="zh">重置進度</span><span data-lang="en">Reset</span></button>
+  <div class="lang-switcher">
+    <button class="lang-btn active" id="lbtn-zh" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" id="lbtn-both" onclick="setLang('both')">中+EN</button>
+    <button class="lang-btn" id="lbtn-en" onclick="setLang('en')">English</button>
+  </div>
 </div>
 
 <!-- ═══ MAIN ═══ -->
@@ -340,9 +364,8 @@
   <div class="intro-banner">
     <div class="icon">👋</div>
     <div>
-      <h2>歡迎加入英菲菱電源！</h2>
-      <p>這份路線圖會帶你從第一天的基本設定，一路深入到完整的產品知識。請依照順序完成每個階段，勾選完成後進度會自動儲存。
-         <strong>不用擔心看不懂技術術語</strong> — 第三階段有一份「電學入門」，用生活化的比喻解釋你每天都會聽到的關鍵概念，讓你輕鬆進入第四階段的產品世界。</p>
+      <h2><span data-lang="zh">歡迎加入英菲菱電源！</span><span data-lang="en">Welcome to InfiniPower!</span></h2>
+      <p><span data-lang="zh">這份路線圖會帶你從第一天的基本設定，一路深入到完整的產品知識。請依照順序完成每個階段，勾選完成後進度會自動儲存。<strong>不用擔心看不懂技術術語</strong> — 第三階段有一份「電學入門」，用生活化的比喻解釋你每天都會聽到的關鍵概念，讓你輕鬆進入第四階段的產品世界。</span><span data-lang="en">This roadmap takes you from Day 1 setup all the way through complete product knowledge. Complete each phase in order — your progress is saved automatically. <strong>Don't worry about technical terms</strong> — Phase 3 has an Electrical Fundamentals guide that explains key concepts using everyday analogies, so you can confidently enter the product world in Phase 4.</span></p>
     </div>
   </div>
 
@@ -351,8 +374,8 @@
     <div class="phase-header" onclick="togglePhase('phase-1')">
       <div class="phase-badge">1</div>
       <div>
-        <div class="phase-title">準備好開始</div>
-        <div class="phase-subtitle">第 1 週 — 帳號開通、工具設定、第一天的必備事項</div>
+        <div class="phase-title"><span data-lang="zh">準備好開始</span><span data-lang="en">Getting Started</span></div>
+        <div class="phase-subtitle"><span data-lang="zh">第 1 週 — 帳號開通、工具設定、第一天的必備事項</span><span data-lang="en">Week 1 — Account setup, tool configuration, and Day 1 essentials</span></div>
       </div>
       <div class="phase-toggle">▾</div>
     </div>
@@ -363,7 +386,7 @@
         <div class="card-top">
           <div class="card-icon">🖥️</div>
           <div>
-            <h3>ERP 系統基本操作<span>ECOUNT · 日常作業核心工具</span></h3>
+            <h3><span data-lang="zh">ERP 系統基本操作</span><span data-lang="en">ERP System Basics</span><span class="sub"><span data-lang="zh">ECOUNT · 日常作業核心工具</span><span data-lang="en">ECOUNT · Core Daily Operations Tool</span></span></h3>
           </div>
           <div class="card-num">文件 01</div>
         </div>
@@ -373,7 +396,7 @@
           <span class="tag orange">Day 1 優先</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-1-1', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-1-1', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -385,7 +408,7 @@
         <div class="card-top">
           <div class="card-icon">📧</div>
           <div>
-            <h3>帳號開通與設定<span>公司信箱 · ERP · 內部工具</span></h3>
+            <h3><span data-lang="zh">帳號開通與設定</span><span data-lang="en">Account Setup</span><span class="sub"><span data-lang="zh">公司信箱 · ERP · 內部工具</span><span data-lang="en">Company Email · ERP · Internal Tools</span></span></h3>
           </div>
         </div>
         <p>確認公司信箱（ERP 帳號為 @ 前的部分）、確認 ERP 登入代碼為 <strong>912710</strong>，並立即將預設密碼 <em>infini25175881</em> 更改為個人密碼，確保帳號安全。</p>
@@ -394,7 +417,7 @@
           <span class="tag">資訊安全</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-1-2', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-1-2', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 30 分鐘</span>
         </div>
       </div>
@@ -403,7 +426,7 @@
         <div class="card-top">
           <div class="card-icon">🤖</div>
           <div>
-            <h3>AI 工具活用指南<span>業務效率 · 客戶溝通 · 資料整理</span></h3>
+            <h3><span data-lang="zh">AI 工具活用指南</span><span data-lang="en">AI Tools Guide</span><span class="sub"><span data-lang="zh">業務效率 · 客戶溝通 · 資料整理</span><span data-lang="en">Productivity · Customer Comms · Data Management</span></span></h3>
           </div>
           <div class="card-num">文件 10</div>
         </div>
@@ -413,7 +436,7 @@
           <span class="tag">AI 工具</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-1-3', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-1-3', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -429,8 +452,8 @@
     <div class="phase-header" onclick="togglePhase('phase-2')">
       <div class="phase-badge">2</div>
       <div>
-        <div class="phase-title">認識我們所在的產業</div>
-        <div class="phase-subtitle">第 1–2 週 — T&amp;M 市場全景、競爭對手、以及我們的客戶是誰</div>
+        <div class="phase-title"><span data-lang="zh">認識我們所在的產業</span><span data-lang="en">The Industry We Work In</span></div>
+        <div class="phase-subtitle"><span data-lang="zh">第 1–2 週 — T&amp;M 市場全景、競爭對手、以及我們的客戶是誰</span><span data-lang="en">Weeks 1–2 — T&amp;M market overview, competitors, and who our customers are</span></div>
       </div>
       <div class="phase-toggle">▾</div>
     </div>
@@ -441,7 +464,7 @@
         <div class="card-top">
           <div class="card-icon">🌐</div>
           <div>
-            <h3>什麼是 T&amp;M 市場？<span>測試與量測產業概覽</span></h3>
+            <h3><span data-lang="zh">什麼是 T&amp;M 市場？</span><span data-lang="en">What is the T&amp;M Market?</span><span class="sub"><span data-lang="zh">測試與量測產業概覽</span><span data-lang="en">Test &amp; Measurement Industry Overview</span></span></h3>
           </div>
           <div class="card-num">文件 02</div>
         </div>
@@ -451,7 +474,7 @@
           <span class="tag purple">產業策略</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-2-1', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-2-1', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -463,7 +486,7 @@
         <div class="card-top">
           <div class="card-icon">🏢</div>
           <div>
-            <h3>主要競爭對手 &amp; 英菲菱的定位<span>我們跟誰競爭、怎麼贏</span></h3>
+            <h3><span data-lang="zh">主要競爭對手 &amp; 英菲菱的定位</span><span data-lang="en">Key Competitors &amp; InfiniPower's Position</span><span class="sub"><span data-lang="zh">我們跟誰競爭、怎麼贏</span><span data-lang="en">Who we compete with and how we win</span></span></h3>
           </div>
           <div class="card-num">文件 02</div>
         </div>
@@ -473,7 +496,7 @@
           <span class="tag purple">差異化定位</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-2-2', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-2-2', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 30 分鐘</span>
         </div>
         <div class="pdf-links">
@@ -485,7 +508,7 @@
         <div class="card-top">
           <div class="card-icon">📈</div>
           <div>
-            <h3>驅動我們成長的市場趨勢<span>為什麼現在是好時機</span></h3>
+            <h3><span data-lang="zh">驅動我們成長的市場趨勢</span><span data-lang="en">Market Trends Driving Our Growth</span><span class="sub"><span data-lang="zh">為什麼現在是好時機</span><span data-lang="en">Why now is a great time</span></span></h3>
           </div>
           <div class="card-num">文件 02</div>
         </div>
@@ -496,7 +519,7 @@
           <span class="tag">再生能源</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-2-3', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-2-3', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 30 分鐘</span>
         </div>
         <div class="pdf-links">
@@ -508,7 +531,7 @@
         <div class="card-top">
           <div class="card-icon">🎯</div>
           <div>
-            <h3>TAM · SAM · SOM 市場規模<span>怎麼向客戶說明我們的機會</span></h3>
+            <h3><span data-lang="zh">TAM · SAM · SOM 市場規模</span><span data-lang="en">TAM · SAM · SOM Market Sizing</span><span class="sub"><span data-lang="zh">怎麼向客戶說明我們的機會</span><span data-lang="en">How to talk about our opportunity</span></span></h3>
           </div>
           <div class="card-num">文件 02</div>
         </div>
@@ -518,7 +541,7 @@
           <span class="tag purple">市場規模</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-2-4', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-2-4', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 20 分鐘</span>
         </div>
         <div class="pdf-links">
@@ -529,86 +552,373 @@
     </div>
   </div>
 
-  <!-- ═══ PHASE 3 — ELECTRICAL PRIMER ═══ -->
+  <!-- ═══ PHASE 3 — CONCEPT CARDS ═══ -->
   <div class="phase phase-3" id="phase-3">
     <div class="phase-header" onclick="togglePhase('phase-3')">
       <div class="phase-badge">3</div>
       <div>
-        <div class="phase-title">⚡ 電學入門：看懂產品的基礎知識</div>
-        <div class="phase-subtitle">進入產品前的必讀 — 用生活化比喻解釋，不需要工程背景</div>
+        <div class="phase-title"><span data-lang="zh">⚡ 電學入門：看懂產品的基礎知識</span><span data-lang="en">⚡ Electrical Fundamentals</span></div>
+        <div class="phase-subtitle"><span data-lang="zh">進入產品前的必讀 — 用生活化比喻解釋，不需要工程背景</span><span data-lang="en">Essential reading before products — explained with everyday analogies, no engineering background needed</span></div>
       </div>
       <div class="phase-toggle">▾</div>
     </div>
     <hr class="phase-sep"/>
     <div class="phase-body">
 
-      <!-- BIG PRIMER CARD -->
-      <div class="primer-card" id="card-3-primer">
-        <div class="primer-inner">
-          <h3>12 個關鍵電學概念 — 用白話文解釋<span>無需工程背景 · 進入第四階段前請先閱讀</span></h3>
-          <p>英菲菱的產品是用來「控制和量測電力」的設備。以下是你每天都會聽到的核心概念，每一個都用日常生活的比喻來說明。</p>
-
-          <div class="concepts-grid">
-            <div class="concept-pill">
-              <strong>⚡ 電壓（V，伏特）</strong>
-              <span>推動電流流動的「壓力」。就像水管裡的水壓，電壓越高，推力越強。</span>
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">⚡</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">電壓、電流、功率</span><span data-lang="en">Voltage, Current &amp; Power</span></strong>
+              <small><span data-lang="zh">電學最核心的三個概念，每天都會用到</span><span data-lang="en">The most fundamental trio in electrical engineering</span></small>
             </div>
-            <div class="concept-pill">
-              <strong>🔄 電流（A，安培）</strong>
-              <span>電的「流量」，每秒流過多少電。就像水管中的水流量，安培數越大，流量越多。</span>
+            <div class="c-formula">P = V × I</div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <h4>The Water Pipe Analogy</h4>
+              <p>Think of electricity flowing through a wire like water through a pipe:</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">V</span><div class="def-cnt"><strong>Voltage — Water Pressure</strong><span>The "push" that drives electricity. Higher voltage = stronger push. Unit: <b>Volts (V)</b></span></div></div>
+                <div class="def-item"><span class="def-badge">I</span><div class="def-cnt"><strong>Current — Flow Rate</strong><span>How much electricity moves per second. Unit: <b>Amperes (A)</b></span></div></div>
+                <div class="def-item"><span class="def-badge">P</span><div class="def-cnt"><strong>Power — Work Done</strong><span>High V + high I = lots of power. Unit: <b>Watts (W)</b></span></div></div>
+              </div>
+              <div class="fbox"><div class="fm">P = V × I</div><div class="fl">Power = Voltage × Current</div><div class="fd"><span class="fc">V = P ÷ I</span><span class="fc">I = P ÷ V</span></div></div>
+              <div class="ex-box"><div class="ex-t">🔧 RPS-5000 Example</div><p>Customer: "Can your machine power my 30 kW device at 380 V?"<br>→ I = 30,000 ÷ 380 = <b>78.9 A</b> — check if the RPS-5000 can deliver that current.</p></div>
             </div>
-            <div class="concept-pill">
-              <strong>💡 功率（W，瓦特）</strong>
-              <span>電壓 × 電流 = 功率，代表每秒傳遞的能量大小。瓦特數越大，能力越強。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>🔁 交流（AC）vs 直流（DC）</strong>
-              <span><strong>AC（交流電）</strong>= 電流方向來回切換，如家裡的插座。<strong>DC（直流電）</strong>= 單向流動，如電池或電動車。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>🔌 電源供應器（Power Supply）</strong>
-              <span>提供電力給其他設備的裝置，就像充電器。英菲菱製造的是可程式化的高階電源供應器。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>📦 電子負載（Electronic Load）</strong>
-              <span>測試時「假裝消耗電力」的設備，用來模擬馬達、電池等實際裝置。英菲菱的負載是<em>再生型（Regenerative）</em>，可以把能量回收，不浪費。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>🔃 能源回收（再生型）</strong>
-              <span>英菲菱最核心的競爭優勢：我們的設備測試時會把多餘能量回饋電網，而不是轉成熱散掉，最多可節省 80% 電費。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>📐 四象限（4-Quadrant）操作</strong>
-              <span>RPS-5000 可以同時「供電」（Source）和「吸收電力」（Sink），在 AC 和 DC 模式都能做，讓它在各種測試情境都超靈活。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>🌊 波形與諧波</strong>
-              <span>波形是交流電隨時間變化的形狀。諧波是波形的「變形」或「雜訊」。我們的產品可以量測和模擬這些，在合規測試中很重要。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>📋 IEC 國際標準</strong>
-              <span>IEC 61000 等標準規定電子設備必須符合的電氣行為。產品要銷售到大多數國家都需要通過這些測試，我們的產品就是幫客戶做這些驗證。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>🚗 EV 充電（EVSE / OBC）</strong>
-              <span>EVSE = 充電樁（戶外充電站）。OBC（On-Board Charger）= 車載充電器（裝在車裡的）。RPS-5000 被廣泛用於測試這兩種設備。</span>
-            </div>
-            <div class="concept-pill">
-              <strong>☀️ 太陽能逆變器（PV Inverter）</strong>
-              <span>將太陽能板的直流電轉換成交流電並回饋電網的設備。我們的產品可模擬各種電網狀況，協助客戶測試逆變器的穩定性。</span>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <h4>水管比喻</h4>
+              <p>把電路想像成水管系統：</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">V</span><div class="def-cnt"><strong>電壓 — 水壓</strong><span>推動電流的「推力」。電壓越高，推力越強。單位：<b>伏特（V）</b></span></div></div>
+                <div class="def-item"><span class="def-badge">I</span><div class="def-cnt"><strong>電流 — 水流量</strong><span>每秒流過的電量。單位：<b>安培（A）</b></span></div></div>
+                <div class="def-item"><span class="def-badge">P</span><div class="def-cnt"><strong>功率 — 做功速率</strong><span>高電壓 + 高電流 = 高功率。單位：<b>瓦特（W）</b></span></div></div>
+              </div>
+              <div class="fbox"><div class="fm">P = V × I</div><div class="fl">功率 = 電壓 × 電流</div><div class="fd"><span class="fc">V = P ÷ I</span><span class="fc">I = P ÷ V</span></div></div>
+              <div class="ex-box"><div class="ex-t">🔧 RPS-5000 實際案例</div><p>客戶問：「你們的機器能在 380V 下帶動 30 kW 設備嗎？」<br>→ I = 30,000 ÷ 380 = <b>78.9 A</b>，確認該型號是否能輸出此電流。</p></div>
             </div>
           </div>
-        </div>
-        <div class="primer-footer">
-          💡 建議將此區段加入書籤，進入第 4–6 階段遇到不懂的名詞時隨時回來查閱。
-        </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🔄</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">交流電 vs 直流電</span><span data-lang="en">AC vs DC</span></strong>
+              <small><span data-lang="zh">兩種電的形式，以及為什麼它很重要</span><span data-lang="en">Two types of electricity — and why it matters</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">DC</span><div class="def-cnt"><strong>Direct Current — One-way river</strong><span>Flows in one fixed direction. Constant voltage. Examples: batteries, phone chargers, EV battery packs, solar panels.</span></div></div>
+                <div class="def-item"><span class="def-badge">AC</span><div class="def-cnt"><strong>Alternating Current — Ocean waves</strong><span>Reverses direction many times per second. Creates a sine wave. Frequency: 50 Hz (Taiwan/Europe) or 60 Hz (USA/Japan). Examples: wall outlets, power grid, industrial motors.</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 Why it matters for RPS-5000</div><p>The RPS-5000G simulates AC grid power. The RPS-5000S outputs both AC and DC, and frequencies from 30 to 1000 Hz. EV chargers take AC from the grid and convert to DC for the battery.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">DC</span><div class="def-cnt"><strong>直流電 — 單方向河流</strong><span>只朝固定方向流動，電壓恆定。例子：電池、手機充電器、電動車電池組、太陽能板。</span></div></div>
+                <div class="def-item"><span class="def-badge">AC</span><div class="def-cnt"><strong>交流電 — 海浪</strong><span>每秒反覆改變方向，圖形呈正弦波。頻率：台灣/歐洲 50 Hz，美國/日本 60 Hz。例子：家用插座、電力網路、工業馬達。</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 與 RPS-5000 的關聯</div><p>RPS-5000G 能模擬 AC 電網。RPS-5000S 可同時輸出 AC 和 DC，頻率範圍 30～1000 Hz。電動車充電站從電網取 AC，再轉換成 DC 給電池充電。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🔌</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">單相 / 三相 / 分相</span><span data-lang="en">Single-Phase / Three-Phase / Split-Phase</span></strong>
+              <small><span data-lang="zh">工業供電方式的三種形式</span><span data-lang="en">The three ways power is delivered industrially</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">1φ</span><div class="def-cnt"><strong>Single-Phase — One pipe</strong><span>L + N. Typical: 120V or 230V. For homes, small appliances, lab bench testing.</span></div></div>
+                <div class="def-item"><span class="def-badge">3φ</span><div class="def-cnt"><strong>Three-Phase — Three pipes offset 120°</strong><span>L1+L2+L3. Typical: 380/400/480V. For industrial motors, large EV chargers, server farms.</span></div></div>
+                <div class="def-item"><span class="def-badge">SP</span><div class="def-cnt"><strong>Split-Phase — North American standard</strong><span>Two 120V legs, 180° apart → 240V between legs. Used for US dryers, ovens, Level 2 EV chargers.</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">⚠️ ICP201 Safety Note</div><p>When switching phase modes on the RPS-5000, always remove output cables first — switching with cables connected can trigger short-circuit protection!</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">單相</span><div class="def-cnt"><strong>一根水管</strong><span>火線 + 中性線。通常 120V 或 230V。用於住家、小型電器、實驗室桌面測試。</span></div></div>
+                <div class="def-item"><span class="def-badge">三相</span><div class="def-cnt"><strong>三根水管，各差 120°</strong><span>L1+L2+L3。常見 380/400/480V。用於工業馬達、大型 EV 充電站、伺服器機房。</span></div></div>
+                <div class="def-item"><span class="def-badge">分相</span><div class="def-cnt"><strong>北美標準，兩股 120V 相差 180°</strong><span>兩線之間 = 240V。用於美國家用烘乾機、烤箱、Level 2 EV 充電器。</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">⚠️ ICP201 安全提醒</div><p>切換相位模式前，務必先拔除輸出電纜——帶著電纜切換可能觸發短路保護！</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">📊</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">均方根值（RMS）</span><span data-lang="en">RMS — Root Mean Square</span></strong>
+              <small><span data-lang="zh">為什麼 230V 插座的峰值其實是 325V</span><span data-lang="en">Why a "230V" outlet actually peaks at 325V</span></small>
+            </div>
+            <div class="c-formula">V÷√2</div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>AC voltage swings up and down — a simple average gives zero (useless). RMS gives the equivalent DC value that produces the same heating/power effect.</p>
+              <div class="fbox"><div class="fm">V_rms = V_peak ÷ √2</div><div class="fl">= V_peak × 0.707</div></div>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">US</span><div class="def-cnt"><strong>US outlet: 120V RMS</strong><span>Peak = 170V → 170 ÷ √2 = 120V RMS</span></div></div>
+                <div class="def-item"><span class="def-badge">EU</span><div class="def-cnt"><strong>Taiwan/Europe: 230V RMS</strong><span>Peak = 325V → 325 ÷ √2 = 230V RMS</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 On the RPS-5000</div><p>Vrms = the useful equivalent voltage shown on display. Vp = peak swing. When customers say "230V AC," they always mean RMS.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>交流電壓不斷上下擺動，直接取平均等於零（沒意義）。RMS 給你「等效直流值」——能產生相同功率效果的電壓。</p>
+              <div class="fbox"><div class="fm">V_rms = V_peak ÷ √2</div><div class="fl">= V_peak × 0.707</div></div>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">美國</span><div class="def-cnt"><strong>美國插座：120V RMS</strong><span>峰值 170V → 170 ÷ √2 = 120V</span></div></div>
+                <div class="def-item"><span class="def-badge">台灣</span><div class="def-cnt"><strong>台灣/歐洲：230V RMS</strong><span>峰值 325V → 325 ÷ √2 = 230V</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 RPS-5000 上的顯示</div><p>Vrms = 螢幕顯示的等效有用電壓。Vp = 峰值電壓。客戶說「230V AC」永遠指的是 RMS 值。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🎵</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">總諧波失真（THD）</span><span data-lang="en">THD — Total Harmonic Distortion</span></strong>
+              <small><span data-lang="zh">衡量電力波形有多「純淨」</span><span data-lang="en">How clean is your AC waveform?</span></small>
+            </div>
+            <div class="c-formula">&lt;3%</div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>Imagine a singer hitting a pure note (the fundamental frequency). Harmonics are other musicians accidentally playing off-key at 2x, 3x the frequency. THD measures how much "off-key noise" is in your signal.</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">&lt;3%</span><div class="def-cnt"><strong>Very clean</strong><span>Grid standard — what RPS-5000 aims for</span></div></div>
+                <div class="def-item"><span class="def-badge">5%</span><div class="def-cnt"><strong>Acceptable</strong><span>Most equipment can tolerate this</span></div></div>
+                <div class="def-item"><span class="def-badge">&gt;10%</span><div class="def-cnt"><strong>Problematic</strong><span>Motor overheating, equipment malfunction</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 Customer scenario</div><p>EV charger makers must prove their product doesn't inject harmonics back into the grid (IEC 61000-3-2). The RPS-5000 can test this.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>想像歌手唱出純淨音符（基本頻率）。諧波是其他樂手不小心彈出 2 倍、3 倍頻率的走音。THD 衡量這些「走音雜訊」占多少比例。</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">&lt;3%</span><div class="def-cnt"><strong>非常純淨</strong><span>電網標準，RPS-5000 的目標</span></div></div>
+                <div class="def-item"><span class="def-badge">5%</span><div class="def-cnt"><strong>可接受</strong><span>大多數設備能容忍</span></div></div>
+                <div class="def-item"><span class="def-badge">&gt;10%</span><div class="def-cnt"><strong>有問題</strong><span>可能造成馬達過熱、設備故障</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 客戶應用</div><p>EV 充電器製造商需證明產品不會向電網注入諧波（IEC 61000-3-2）。RPS-5000 就能做這項測試。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🌊</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">波紋與雜訊（Ripple &amp; Noise）</span><span data-lang="en">Ripple &amp; Noise</span></strong>
+              <small><span data-lang="zh">直流輸出的細微不穩定</span><span data-lang="en">Tiny fluctuations on your DC output</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>Ripple = regular small waves from the AC→DC conversion process. Noise = random unpredictable spikes. Both measured in mVpp.</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">Ripple</span><div class="def-cnt"><strong>Periodic fluctuation</strong><span>A "5V DC" supply might actually output 4.95–5.05V → 100mVpp ripple. Lower = better.</span></div></div>
+                <div class="def-item"><span class="def-badge">Noise</span><div class="def-cnt"><strong>Random spikes</strong><span>Sources: switching transistors, EMI, ground loops.</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 Why it matters</div><p>Sensitive electronics (microchips, medical devices) are very vulnerable to ripple and noise. ICP201 Slide 17 lists "Ripple and Noise Test" as one of 6 mandatory basic test items. Typical spec: ≤ 0.5% + 20mV.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>波紋 = AC 轉 DC 過程產生的規律小漣漪。雜訊 = 隨機、不規則的尖峰。兩者都以 mVpp 衡量。</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">波紋</span><div class="def-cnt"><strong>周期性波動</strong><span>「5V DC」電源實際可能輸出 4.95～5.05V → 波紋 100mVpp。越低越好。</span></div></div>
+                <div class="def-item"><span class="def-badge">雜訊</span><div class="def-cnt"><strong>隨機尖峰</strong><span>來源：開關電晶體、電磁干擾、接地迴路。</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 為什麼重要</div><p>精密電子設備（微晶片、醫療設備）對波紋和雜訊非常敏感。ICP201 第 17 頁將波紋與雜訊測試列為 6 大必做項目之一。典型規格：≤ 0.5% + 20mV。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🛡️</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">保護機制：OVP / OCP / UVP</span><span data-lang="en">Protection: OVP / OCP / UVP</span></strong>
+              <small><span data-lang="zh">防止過電壓、過電流、欠電壓損壞設備</span><span data-lang="en">Preventing damage from voltage and current extremes</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>Like circuit breakers in your home — but far more precise and configurable.</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">OVP</span><div class="def-cnt"><strong>Over Voltage Protection</strong><span>Trips when output voltage exceeds set threshold. Protects the DUT from being damaged by too much voltage.</span></div></div>
+                <div class="def-item"><span class="def-badge">OCP</span><div class="def-cnt"><strong>Over Current Protection</strong><span>Trips when current exceeds threshold. Critical for regenerative systems — uncontrolled current can damage the grid connection.</span></div></div>
+                <div class="def-item"><span class="def-badge">UVP</span><div class="def-cnt"><strong>Under Voltage Protection</strong><span>Trips when voltage drops below threshold. Ensures the DUT always receives sufficient voltage.</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 On RPS-5000</div><p>Main Menu → Protection → set OVP/OCP/UVP thresholds. ICP201 states these tests are mandatory for regenerative designs.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>就像家裡的無熔絲開關——但更精密、更可設定。</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">OVP</span><div class="def-cnt"><strong>過電壓保護</strong><span>輸出電壓超過設定閾值時觸發。防止受測裝置因電壓過高而損壞。</span></div></div>
+                <div class="def-item"><span class="def-badge">OCP</span><div class="def-cnt"><strong>過電流保護</strong><span>電流超過閾值時觸發。對回饋式系統尤其關鍵——失控電流可能損壞電網連接。</span></div></div>
+                <div class="def-item"><span class="def-badge">UVP</span><div class="def-cnt"><strong>欠電壓保護</strong><span>電壓低於閾值時觸發。確保受測裝置始終獲得足夠電壓。</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 RPS-5000 設定</div><p>主選單 → Protection → 設定 OVP/OCP/UVP 閾值。ICP201 指出回饋式設計必須做這三項測試。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">📡</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">電磁干擾 / 電磁相容性（EMI / EMC）</span><span data-lang="en">EMI / EMC — Electromagnetic Interference / Compatibility</span></strong>
+              <small><span data-lang="zh">產品上市前必須通過的重要認證</span><span data-lang="en">The certification every product must pass to enter the market</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>Ever heard static on a radio when a car drives by? That's EMI — electronics accidentally broadcasting radio waves that disrupt other signals.</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">EMI</span><div class="def-cnt"><strong>Electromagnetic Interference</strong><span>Unwanted EM energy from a device. Two types: Conducted (through cables) and Radiated (through air).</span></div></div>
+                <div class="def-item"><span class="def-badge">EMC</span><div class="def-cnt"><strong>Electromagnetic Compatibility</strong><span>A device must: (1) not emit too much EMI, and (2) not be disrupted by external EMI. Required for CE, FCC, and most market certifications.</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 Customer pain point</div><p>EMC test failures are extremely costly — products must be redesigned and re-tested. The RPS-5000S is used for EMC pre-compliance testing to catch issues early. Standards: CISPR 32, IEC 61000, FCC Part 15.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>開車時收音機出現雜訊？那就是 EMI——汽車電子設備意外發射干擾你訊號的電磁波。</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">EMI</span><div class="def-cnt"><strong>電磁干擾</strong><span>設備發射的不必要電磁能量。兩種類型：傳導型（通過電纜）和輻射型（通過空氣）。</span></div></div>
+                <div class="def-item"><span class="def-badge">EMC</span><div class="def-cnt"><strong>電磁相容性</strong><span>設備必須：(1) 不發射過多 EMI，(2) 不被外部 EMI 干擾。CE、FCC 等大多數市場認證的必要條件。</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 客戶痛點</div><p>EMC 測試失敗代價極高——產品必須重新設計再測試。RPS-5000S 專門用於 EMC 預合規測試，提早發現問題。標準：CISPR 32、IEC 61000、FCC Part 15。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🖥️</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">通訊介面：GPIB / LAN / USB</span><span data-lang="en">Communication Interfaces: GPIB / LAN / USB</span></strong>
+              <small><span data-lang="zh">電腦怎麼跟 RPS-5000 說話</span><span data-lang="en">How a computer talks to the RPS-5000</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>To control the RPS-5000 remotely from a computer, you need a "language" (protocol) and a "phone line" (physical connection).</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">USB</span><div class="def-cnt"><strong>Universal Serial Bus</strong><span>Same cable as your phone charger. Creates a virtual COM port. Up to 115,200 baud. Best for: simple one-PC-to-one-instrument setups. Max ~5m.</span></div></div>
+                <div class="def-item"><span class="def-badge">LAN</span><div class="def-cnt"><strong>Ethernet (RJ45)</strong><span>Same as internet cable. TCP/IP protocol. RPS-5000 default port: 5555. Best for: network control, factory automation, long distances.</span></div></div>
+                <div class="def-item"><span class="def-badge">GPIB</span><div class="def-cnt"><strong>IEEE 488 — T&amp;M industry standard since 1970s</strong><span>Each device has a unique address (1–30). One PC controls up to 15 instruments. Best for: multi-instrument lab setups.</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 PowerVUE</div><p>PowerVUE software (ICP201 Slide 75) supports all three interfaces — it acts as the translator between your computer and the RPS-5000.</p></div>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>從電腦遠端控制 RPS-5000，需要一種「語言」（通訊協定）和一條「電話線」（實體連線）。</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">USB</span><div class="def-cnt"><strong>萬用序列匯流排</strong><span>就是充手機的線。建立虛擬 COM 埠，最高 115,200 baud。適合：單台電腦連單台儀器。最長約 5 公尺。</span></div></div>
+                <div class="def-item"><span class="def-badge">LAN</span><div class="def-cnt"><strong>乙太網路（RJ45）</strong><span>就是接路由器的線。TCP/IP 協定，預設通訊埠 5555。適合：網路遠端控制、工廠自動化、長距離。</span></div></div>
+                <div class="def-item"><span class="def-badge">GPIB</span><div class="def-cnt"><strong>IEEE 488 — 1970 年代的 T&amp;M 行業標準</strong><span>每台設備有唯一地址（1–30），一台電腦最多控制 15 台儀器。適合：多台儀器的傳統測試實驗室。</span></div></div>
+              </div>
+              <div class="ex-box"><div class="ex-t">🔧 PowerVUE</div><p>PowerVUE 軟體（ICP201 第 75 頁）支援以上三種介面，充當電腦與 RPS-5000 之間的「翻譯官」。</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="concept-card">
+        <details>
+          <summary class="c-summary">
+            <div class="c-icon">🔬</div>
+            <div class="c-title">
+              <strong><span data-lang="zh">受測裝置：DUT / UUT</span><span data-lang="en">DUT / UUT — Device Under Test</span></strong>
+              <small><span data-lang="zh">測試中的「病人」——被我們的機器測試的產品</span><span data-lang="en">The "patient" being examined by our equipment</span></small>
+            </div>
+            <div class="c-arrow">▼</div>
+          </summary>
+          <div class="c-body">
+            <div class="c-block" data-lang="en">
+              <div class="c-block-hd">📘 English</div>
+              <p>In a hospital, the doctor (test engineer) uses tools (test equipment) to examine the patient (product being tested). The patient = DUT or UUT.</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">DUT</span><div class="def-cnt"><strong>Device Under Test</strong><span>The product being tested. Connected to RPS-5000's OUTPUT terminals. Examples: EV charger, solar inverter, UPS, server power supply.</span></div></div>
+                <div class="def-item"><span class="def-badge">UUT</span><div class="def-cnt"><strong>Unit Under Test</strong><span>Exactly the same meaning as DUT — just different terminology used in manufacturing/military contexts.</span></div></div>
+              </div>
+              <p style="font-size:12px;font-family:'Courier New',monospace;background:#f1f5f9;padding:10px;border-radius:7px;line-height:1.8;">[Grid] → [RPS-5000 INPUT] → [RPS-5000] → [RPS-5000 OUTPUT] → [DUT]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ Energy recovery: DUT → RPS → Grid</p>
+            </div>
+            <div class="c-block" data-lang="zh">
+              <div class="c-block-hd">📗 繁體中文</div>
+              <p>在醫院裡，醫生（測試工程師）使用儀器（測試設備）對病人（被測試的產品）進行檢查。這個「病人」就叫 DUT 或 UUT。</p>
+              <div class="def-list">
+                <div class="def-item"><span class="def-badge">DUT</span><div class="def-cnt"><strong>受測裝置（Device Under Test）</strong><span>被 RPS-5000 測試的產品，連接到輸出端子。例子：EV 充電器、太陽能逆變器、UPS、伺服器電源。</span></div></div>
+                <div class="def-item"><span class="def-badge">UUT</span><div class="def-cnt"><strong>受測單元（Unit Under Test）</strong><span>與 DUT 完全相同，只是製造業/軍事領域常用此術語。兩者意思相同。</span></div></div>
+              </div>
+              <p style="font-size:12px;font-family:'Courier New',monospace;background:#f1f5f9;padding:10px;border-radius:7px;line-height:1.8;">【電網】→【RPS-5000 輸入】→【RPS-5000】→【RPS-5000 輸出】→【DUT】<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ 能源回饋：DUT → RPS → 電網</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="grid-column:1/-1; background:rgba(0,180,200,0.08); border:1px solid var(--teal-l); border-radius:10px; padding:12px 18px; font-size:13px; color:var(--teal-d); margin-bottom:4px;">
+        💡 <span data-lang="zh">建議將此區段加入書籤，進入第 4–6 階段遇到不懂的名詞時隨時回來查閱。</span><span data-lang="en">Bookmark this section — come back whenever you encounter an unfamiliar term in Phases 4–6.</span>
       </div>
 
       <div class="card" id="card-3-2">
         <div class="card-top">
           <div class="card-icon">🧪</div>
           <div>
-            <h3>為什麼需要電源測試系統？<span>我們整個業務存在的理由</span></h3>
+            <h3><span data-lang="zh">為什麼需要電源測試系統？</span><span data-lang="en">Why Do We Need Power Test Systems?</span><span class="sub"><span data-lang="zh">我們整個業務存在的理由</span><span data-lang="en">The reason our business exists</span></span></h3>
           </div>
           <div class="card-num">文件 03</div>
         </div>
@@ -617,7 +927,7 @@
           <span class="tag orange">核心概念</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-3-2', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-3-2', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 45 分鐘</span>
         </div>
         <div class="pdf-links">
@@ -629,7 +939,7 @@
         <div class="card-top">
           <div class="card-icon">🔧</div>
           <div>
-            <h3>電源測試系統由哪些部分組成？<span>你會聽到的各種零件</span></h3>
+            <h3><span data-lang="zh">電源測試系統由哪些部分組成？</span><span data-lang="en">What Makes Up a Power Test System?</span><span class="sub"><span data-lang="zh">你會聽到的各種零件</span><span data-lang="en">Components you'll hear about every day</span></span></h3>
           </div>
           <div class="card-num">文件 03</div>
         </div>
@@ -638,7 +948,7 @@
           <span class="tag orange">核心概念</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-3-3', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-3-3', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 30 分鐘</span>
         </div>
         <div class="pdf-links">
@@ -649,13 +959,14 @@
     </div>
   </div>
 
+
   <!-- ═══ PHASE 4 ═══ -->
   <div class="phase phase-4" id="phase-4">
     <div class="phase-header" onclick="togglePhase('phase-4')">
       <div class="phase-badge">4</div>
       <div>
-        <div class="phase-title">認識我們的產品</div>
-        <div class="phase-subtitle">第 2–3 週 — RPS-5000、RPS-7000、PowerVUE 軟體與真實客戶應用</div>
+        <div class="phase-title"><span data-lang="zh">認識我們的產品</span><span data-lang="en">Our Products</span></div>
+        <div class="phase-subtitle"><span data-lang="zh">第 2–3 週 — RPS-5000、RPS-7000、PowerVUE 軟體與真實客戶應用</span><span data-lang="en">Weeks 2–3 — RPS-5000, RPS-7000, PowerVUE software, and real customer applications</span></div>
       </div>
       <div class="phase-toggle">▾</div>
     </div>
@@ -666,7 +977,7 @@
         <div class="card-top">
           <div class="card-icon">🏭</div>
           <div>
-            <h3>RPS-5000 — 旗艦產品<span>四象限 AC/DC 電源測試系統</span></h3>
+            <h3><span data-lang="zh">RPS-5000 — 旗艦產品</span><span data-lang="en">RPS-5000 — Flagship Product</span><span class="sub"><span data-lang="zh">四象限 AC/DC 電源測試系統</span><span data-lang="en">4-Quadrant AC/DC Power Test System</span></span></h3>
           </div>
           <div class="card-num">文件 08 · 規格書</div>
         </div>
@@ -678,7 +989,7 @@
           <span class="tag">能源回收</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-4-1', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-4-1', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 2 小時</span>
         </div>
         <div class="pdf-links">
@@ -691,7 +1002,7 @@
         <div class="card-top">
           <div class="card-icon">📐</div>
           <div>
-            <h3>RPS-5000 機型說明<span>G · S · L — 三種型號有什麼不同？</span></h3>
+            <h3><span data-lang="zh">RPS-5000 機型說明</span><span data-lang="en">RPS-5000 Model Guide</span><span class="sub"><span data-lang="zh">G · S · L — 三種型號有什麼不同？</span><span data-lang="en">G · S · L — What's the difference?</span></span></h3>
           </div>
           <div class="card-num">文件 05 · 規格書</div>
         </div>
@@ -702,7 +1013,7 @@
           <span class="tag">L 型</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-4-2', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-4-2', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1.5 小時</span>
         </div>
         <div class="pdf-links">
@@ -715,7 +1026,7 @@
         <div class="card-top">
           <div class="card-icon">🚗</div>
           <div>
-            <h3>主要客戶應用場景<span>誰在買我們的產品、他們在測試什麼</span></h3>
+            <h3><span data-lang="zh">主要客戶應用場景</span><span data-lang="en">Key Customer Application Scenarios</span><span class="sub"><span data-lang="zh">誰在買我們的產品、他們在測試什麼</span><span data-lang="en">Who buys our products and what they test</span></span></h3>
           </div>
           <div class="card-num">文件 03 · 08</div>
         </div>
@@ -727,7 +1038,7 @@
           <span class="tag">UPS</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-4-3', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-4-3', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -739,7 +1050,7 @@
         <div class="card-top">
           <div class="card-icon">🗄️</div>
           <div>
-            <h3>RPS-7000 — 機架式產品線<span>更高功率密度 · 適合實驗室與測試機房</span></h3>
+            <h3><span data-lang="zh">RPS-7000 — 機架式產品線</span><span data-lang="en">RPS-7000 — Rack-Mount Product Line</span><span class="sub"><span data-lang="zh">更高功率密度 · 適合實驗室與測試機房</span><span data-lang="en">Higher power density · Ideal for labs &amp; test rooms</span></span></h3>
           </div>
           <div class="card-num">RPS-7000 資料夾</div>
         </div>
@@ -749,7 +1060,7 @@
           <span class="tag">機架式</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-4-4', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-4-4', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -761,7 +1072,7 @@
         <div class="card-top">
           <div class="card-icon">💻</div>
           <div>
-            <h3>PowerVUE 軟體基本功能<span>控制硬體的大腦</span></h3>
+            <h3><span data-lang="zh">PowerVUE 軟體基本功能</span><span data-lang="en">PowerVUE Software Basics</span><span class="sub"><span data-lang="zh">控制硬體的大腦</span><span data-lang="en">The brain that controls the hardware</span></span></h3>
           </div>
           <div class="card-num">文件 06</div>
         </div>
@@ -772,7 +1083,7 @@
           <span class="tag">自動化</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-4-5', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-4-5', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -784,7 +1095,7 @@
         <div class="card-top">
           <div class="card-icon">📊</div>
           <div>
-            <h3>動手練習：看懂一份規格書<span>把技術規格轉化成客戶對話</span></h3>
+            <h3><span data-lang="zh">動手練習：看懂一份規格書</span><span data-lang="en">Hands-on: Reading a Datasheet</span><span class="sub"><span data-lang="zh">把技術規格轉化成客戶對話</span><span data-lang="en">Turning specs into customer conversations</span></span></h3>
           </div>
           <div class="card-num">文件 06 · Datasheet 資料夾</div>
         </div>
@@ -794,7 +1105,7 @@
           <span class="tag">規格書閱讀</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-4-6', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-4-6', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -810,8 +1121,8 @@
     <div class="phase-header" onclick="togglePhase('phase-5')">
       <div class="phase-badge">5</div>
       <div>
-        <div class="phase-title">深入進階知識</div>
-        <div class="phase-subtitle">第 3–4 週 — 進階產品知識、法規標準與系統整合</div>
+        <div class="phase-title"><span data-lang="zh">深入進階知識</span><span data-lang="en">Going Deeper</span></div>
+        <div class="phase-subtitle"><span data-lang="zh">第 3–4 週 — 進階產品知識、法規標準與系統整合</span><span data-lang="en">Weeks 3–4 — Advanced product knowledge, compliance standards &amp; system integration</span></div>
       </div>
       <div class="phase-toggle">▾</div>
     </div>
@@ -822,7 +1133,7 @@
         <div class="card-top">
           <div class="card-icon">🤖</div>
           <div>
-            <h3>ATE vs ATS — 有什麼差別？<span>自動化測試設備 vs 自動化測試系統</span></h3>
+            <h3><span data-lang="zh">ATE vs ATS — 有什麼差別？</span><span data-lang="en">ATE vs ATS — What's the Difference?</span><span class="sub"><span data-lang="zh">自動化測試設備 vs 自動化測試系統</span><span data-lang="en">Automated Test Equipment vs Automated Test System</span></span></h3>
           </div>
           <div class="card-num">文件 04</div>
         </div>
@@ -833,7 +1144,7 @@
           <span class="tag">ATS</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-5-1', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-5-1', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1.5 小時</span>
         </div>
         <div class="pdf-links">
@@ -845,7 +1156,7 @@
         <div class="card-top">
           <div class="card-icon">📋</div>
           <div>
-            <h3>IEC 61000 與法規認證<span>合規測試為什麼是大生意</span></h3>
+            <h3><span data-lang="zh">IEC 61000 與法規認證</span><span data-lang="en">IEC 61000 &amp; Regulatory Compliance</span><span class="sub"><span data-lang="zh">合規測試為什麼是大生意</span><span data-lang="en">Why compliance testing is big business</span></span></h3>
           </div>
           <div class="card-num">文件 07 · 文件 12</div>
         </div>
@@ -856,7 +1167,7 @@
           <span class="tag">合規認證</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-5-2', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-5-2', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1.5 小時</span>
         </div>
         <div class="pdf-links">
@@ -869,7 +1180,7 @@
         <div class="card-top">
           <div class="card-icon">🔩</div>
           <div>
-            <h3>RPS-5000 技術深度培訓<span>功能與操作邏輯深入解析</span></h3>
+            <h3><span data-lang="zh">RPS-5000 技術深度培訓</span><span data-lang="en">RPS-5000 Technical Deep Dive</span><span class="sub"><span data-lang="zh">功能與操作邏輯深入解析</span><span data-lang="en">In-depth analysis of features and operation</span></span></h3>
           </div>
           <div class="card-num">文件 08</div>
         </div>
@@ -880,7 +1191,7 @@
           <span class="tag">技術培訓</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-5-3', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-5-3', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 2 小時</span>
         </div>
         <div class="pdf-links">
@@ -892,7 +1203,7 @@
         <div class="card-top">
           <div class="card-icon">🌊</div>
           <div>
-            <h3>C-Flow 系統介紹<span>英菲菱系統整合解決方案</span></h3>
+            <h3><span data-lang="zh">C-Flow 系統介紹</span><span data-lang="en">C-Flow System Introduction</span><span class="sub"><span data-lang="zh">英菲菱系統整合解決方案</span><span data-lang="en">InfiniPower System Integration Solution</span></span></h3>
           </div>
           <div class="card-num">文件 09</div>
         </div>
@@ -903,7 +1214,7 @@
           <span class="tag">C-Flow</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-5-4', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-5-4', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -915,7 +1226,7 @@
         <div class="card-top">
           <div class="card-icon">🖥️</div>
           <div>
-            <h3>軟體部門概覽<span>誰在開發我們的軟體、他們做什麼</span></h3>
+            <h3><span data-lang="zh">軟體部門概覽</span><span data-lang="en">Software Department Overview</span><span class="sub"><span data-lang="zh">誰在開發我們的軟體、他們做什麼</span><span data-lang="en">Who builds our software and what they do</span></span></h3>
           </div>
           <div class="card-num">文件 11</div>
         </div>
@@ -926,7 +1237,7 @@
           <span class="tag">內部</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-5-5', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-5-5', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
         <div class="pdf-links">
@@ -938,7 +1249,7 @@
         <div class="card-top">
           <div class="card-icon">⚖️</div>
           <div>
-            <h3>RPS 電子負載功能培訓<span>負載端產品深度解析</span></h3>
+            <h3><span data-lang="zh">RPS 電子負載功能培訓</span><span data-lang="en">RPS Electronic Load Training</span><span class="sub"><span data-lang="zh">負載端產品深度解析</span><span data-lang="en">In-depth load product breakdown</span></span></h3>
           </div>
           <div class="card-num">文件 05</div>
         </div>
@@ -949,7 +1260,7 @@
           <span class="tag">模擬測試</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-5-6', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-5-6', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1.5 小時</span>
         </div>
         <div class="pdf-links">
@@ -965,8 +1276,8 @@
     <div class="phase-header" onclick="togglePhase('phase-6')">
       <div class="phase-badge">6</div>
       <div>
-        <div class="phase-title">持續成長</div>
-        <div class="phase-subtitle">持續進行 — 考核、讀書會、專業認證與業務實戰</div>
+        <div class="phase-title"><span data-lang="zh">持續成長</span><span data-lang="en">Continuous Growth</span></div>
+        <div class="phase-subtitle"><span data-lang="zh">持續進行 — 考核、讀書會、專業認證與業務實戰</span><span data-lang="en">Ongoing — Assessments, study groups, professional certification &amp; sales practice</span></div>
       </div>
       <div class="phase-toggle">▾</div>
     </div>
@@ -977,7 +1288,7 @@
         <div class="card-top">
           <div class="card-icon">📝</div>
           <div>
-            <h3>考核：RPS-5000 規格書默寫<span>測試你的產品知識掌握程度</span></h3>
+            <h3><span data-lang="zh">考核：RPS-5000 規格書默寫</span><span data-lang="en">Assessment: RPS-5000 Spec Dictation</span><span class="sub"><span data-lang="zh">測試你的產品知識掌握程度</span><span data-lang="en">Test your product knowledge</span></span></h3>
           </div>
           <div class="card-num">文件 07 · 考核資訊</div>
         </div>
@@ -987,7 +1298,7 @@
           <span class="tag orange">必要項目</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-6-1', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-6-1', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 30 分鐘</span>
         </div>
         <div class="pdf-links">
@@ -999,7 +1310,7 @@
         <div class="card-top">
           <div class="card-icon">📚</div>
           <div>
-            <h3>種子學院讀書會<span>文化 · 熱情 · 尊重</span></h3>
+            <h3><span data-lang="zh">種子學院讀書會</span><span data-lang="en">Seed Academy Study Group</span><span class="sub"><span data-lang="zh">文化 · 熱情 · 尊重</span><span data-lang="en">Culture · Passion · Respect</span></span></h3>
           </div>
           <div class="card-num">文件 05 · 種子學院</div>
         </div>
@@ -1009,7 +1320,7 @@
           <span class="tag">個人成長</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-6-2', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-6-2', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 持續進行</span>
         </div>
       </div>
@@ -1018,7 +1329,7 @@
         <div class="card-top">
           <div class="card-icon">📊</div>
           <div>
-            <h3>了解現有專案進度<span>我們目前正在接洽哪些客戶</span></h3>
+            <h3><span data-lang="zh">了解現有專案進度</span><span data-lang="en">Current Project Overview</span><span class="sub"><span data-lang="zh">我們目前正在接洽哪些客戶</span><span data-lang="en">Who we're currently working with</span></span></h3>
           </div>
           <div class="card-num">Projects Tracking.xlsx</div>
         </div>
@@ -1028,7 +1339,7 @@
           <span class="tag">營運</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-6-3', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-6-3', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 1 小時</span>
         </div>
       </div>
@@ -1037,7 +1348,7 @@
         <div class="card-top">
           <div class="card-icon">🏆</div>
           <div>
-            <h3>ICP 內部認證培訓<span>取得內部產品認證資格</span></h3>
+            <h3><span data-lang="zh">ICP 內部認證培訓</span><span data-lang="en">ICP Internal Certification Program</span><span class="sub"><span data-lang="zh">取得內部產品認證資格</span><span data-lang="en">Earn your internal product certification</span></span></h3>
           </div>
           <div class="card-num">文件 04 · ICP Training 資料夾</div>
         </div>
@@ -1047,7 +1358,7 @@
           <span class="tag">ICP</span>
         </div>
         <div class="card-footer">
-          <button class="check-btn" onclick="toggleCard('card-6-4', this)">標記完成</button>
+          <button class="check-btn" onclick="toggleCard('card-6-4', this)"><span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span></button>
           <span class="time-badge">⏱ 約 4 小時</span>
         </div>
         <div class="pdf-links">
@@ -1063,64 +1374,97 @@
 </div><!-- /container -->
 
 <footer>
-  iNFiNiPOWER 英菲菱電源 · 新人培訓路線圖 · Powering Trust, Driving Innovation
+  iNFiNiPOWER · <span data-lang="zh">新人培訓路線圖</span><span data-lang="en">Newcomer Onboarding Roadmap</span> · Powering Trust, Driving Innovation
 </footer>
 
 <script>
-  const STATE_KEY = 'infinipower_roadmap_zh_v1';
-  let done = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+const STATE_KEY = 'infinipower_roadmap_v2';
+let done = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
 
-  function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(done)); }
+function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(done)); }
 
-  function toggleCard(id, btn) {
-    done[id] = !done[id];
-    applyCard(id, btn);
-    saveState();
-    updateProgress();
+function getLang() {
+  if (document.body.classList.contains('lang-en')) return 'en';
+  if (document.body.classList.contains('lang-zh')) return 'zh';
+  return 'both';
+}
+
+function toggleCard(id, btn) {
+  done[id] = !done[id];
+  applyCard(id, btn);
+  saveState();
+  updateProgress();
+}
+
+function applyCard(id, btn) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  if (!btn) btn = card.querySelector('.check-btn');
+  if (done[id]) {
+    card.classList.add('done');
+    if (btn) btn.innerHTML = '<span data-lang="zh">✓ 已完成</span><span data-lang="en">✓ Done</span>';
+  } else {
+    card.classList.remove('done');
+    if (btn) btn.innerHTML = '<span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span>';
   }
+  applyLangVisibility();
+}
 
-  function applyCard(id, btn) {
-    const card = document.getElementById(id);
-    if (!card) return;
-    if (!btn) btn = card.querySelector('.check-btn');
-    if (done[id]) {
-      card.classList.add('done');
-      if (btn) btn.textContent = '✓ 已完成';
-    } else {
-      card.classList.remove('done');
-      if (btn) btn.textContent = '標記完成';
-    }
-  }
+function updateProgress() {
+  const allCards = document.querySelectorAll('.card[id]');
+  const total = allCards.length;
+  const completed = Object.values(done).filter(Boolean).length;
+  const pct = total ? (completed / total * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  const zh = completed + ' / ' + total + ' 已完成';
+  const en = completed + ' / ' + total + ' Complete';
+  document.getElementById('progressCount').innerHTML =
+    '<span data-lang="zh">' + zh + '</span><span data-lang="en">' + en + '</span>';
+  applyLangVisibility();
+}
 
-  function updateProgress() {
-    const allCards = document.querySelectorAll('.card[id]');
-    const total = allCards.length;
-    const completed = Object.values(done).filter(Boolean).length;
-    const pct = total ? (completed / total * 100) : 0;
-    document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressCount').textContent = completed + ' / ' + total + ' 已完成';
-  }
+function applyLangVisibility() {
+  // This is handled by CSS body.lang-en / body.lang-zh classes
+}
 
-  function resetAll() {
-    if (!confirm('確定要重置所有學習進度嗎？')) return;
-    done = {};
-    saveState();
-    document.querySelectorAll('.card[id]').forEach(card => {
-      card.classList.remove('done');
-      const btn = card.querySelector('.check-btn');
-      if (btn) btn.textContent = '標記完成';
-    });
-    updateProgress();
-  }
-
-  function togglePhase(id) {
-    document.getElementById(id).classList.toggle('collapsed');
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    Object.keys(done).forEach(id => { if (done[id]) applyCard(id); });
-    updateProgress();
+function resetAll() {
+  const msg = getLang() === 'en' ? 'Reset all progress?' : '確定要重置所有學習進度嗎？';
+  if (!confirm(msg)) return;
+  done = {};
+  saveState();
+  document.querySelectorAll('.card[id]').forEach(card => {
+    card.classList.remove('done');
+    const btn = card.querySelector('.check-btn');
+    if (btn) btn.innerHTML = '<span data-lang="zh">標記完成</span><span data-lang="en">Mark Complete</span>';
   });
+  updateProgress();
+}
+
+function togglePhase(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+function setLang(lang) {
+  document.body.classList.remove('lang-en', 'lang-zh');
+  ['zh','both','en'].forEach(l => document.getElementById('lbtn-'+l).classList.remove('active'));
+  if (lang === 'en') {
+    document.body.classList.add('lang-en');
+    document.getElementById('lbtn-en').classList.add('active');
+  } else if (lang === 'zh') {
+    document.body.classList.add('lang-zh');
+    document.getElementById('lbtn-zh').classList.add('active');
+  } else {
+    document.getElementById('lbtn-both').classList.add('active');
+  }
+  localStorage.setItem('infinipower_lang', lang);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const savedLang = localStorage.getItem('infinipower_lang') || 'zh';
+  setLang(savedLang);
+  Object.keys(done).forEach(id => { if (done[id]) applyCard(id); });
+  updateProgress();
+});
 </script>
 </body>
 </html>
